@@ -1,7 +1,7 @@
-use hyper::{body::Incoming, server::conn::http1::Builder, service::service_fn, Request, Response};
+use hyper::{Request, Response, body::Incoming, server::conn::http1::Builder, service::service_fn};
 use hyper_util::rt::TokioIo;
 use prometheus::{
-    gather, register_int_counter, register_int_gauge, Encoder, IntCounter, IntGauge, TextEncoder,
+    Encoder, IntCounter, IntGauge, TextEncoder, gather, register_int_counter, register_int_gauge,
 };
 use std::{convert::Infallible, sync::LazyLock};
 use tokio::{net::TcpListener, spawn};

@@ -15,7 +15,7 @@ mod redis;
 mod tokens;
 
 use crate::{config::Config, mongo::Mongo, redis::Redis};
-use metrics::{serve, LAST_EVENT_GAUGE, MONGO_COUNTER, REDIS_COUNTER};
+use metrics::{LAST_EVENT_GAUGE, MONGO_COUNTER, REDIS_COUNTER, serve};
 use std::mem::replace;
 use tikv_jemallocator::Jemalloc;
 use tokio::{main, spawn, sync::mpsc::channel};

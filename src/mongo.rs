@@ -2,11 +2,11 @@ use crate::{config::Config, event::Event, tokens::ResumeTokens};
 use bson::doc;
 use futures_util::StreamExt;
 use mongodb::{
+    Client,
     action::{Action, Watch},
-    change_stream::{event::ResumeToken, ChangeStream},
+    change_stream::{ChangeStream, event::ResumeToken},
     error::{Error, ErrorKind},
     options::{FullDocumentBeforeChangeType, FullDocumentType},
-    Client,
 };
 
 pub struct Mongo {
@@ -68,8 +68,7 @@ async fn resume_change_stream(
             ErrorKind::Command(command) if UNRESUMABLE_ERROR_CODES.contains(&command.code) => {
                 eprintln!(
                     "Cannot resume the change stream ({}, code {}). Events since the stored resume token were lost. Starting from the current position.",
-                    command.code_name,
-                    command.code
+                    command.code_name, command.code
                 );
 
                 create_change_stream(client, config, primary, None).await

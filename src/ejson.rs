@@ -1,6 +1,6 @@
-use base64::engine::{general_purpose::STANDARD, Engine};
+use base64::engine::{Engine, general_purpose::STANDARD};
 use bson::Bson;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 pub trait Ejson {
     fn into_ejson(self) -> Value;

@@ -7,15 +7,15 @@ on:
 jobs:
   ci:
     name: CI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v3.5.3
+        uses: actions/checkout@v7.0.1
       - name: Cargo check
-        run: cargo check
+        run: cargo check --locked
       - name: Cargo clippy
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --locked -- -D warnings
       - name: Cargo fmt
         run: cargo fmt --all -- --check
       - name: Cargo test
-        run: cargo test
+        run: cargo test --locked

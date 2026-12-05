@@ -1,6 +1,6 @@
-use crate::{ejson::Ejson, event::Event, tokens::ResumeTokens, Config};
+use crate::{Config, ejson::Ejson, event::Event, tokens::ResumeTokens};
 use bson::serialize_to_bson;
-use redis::{aio::ConnectionManager, AsyncCommands, Client, RedisError, Script};
+use redis::{AsyncCommands, Client, RedisError, Script, aio::ConnectionManager};
 
 const SCRIPT_WITH_DEDUPLICATION: &str = r#"
     local event_amount = tonumber(ARGV[1])
